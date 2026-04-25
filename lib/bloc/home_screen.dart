@@ -13,35 +13,21 @@ class HomeScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: Text("Bloc State"), backgroundColor: Colors.indigo),
 
-      body: BlocBuilder<AuthBloc, AuthState>(builder: (context, state) {
-
-        if(state is AuthLoadingState )
-          {
-            return Center(
-              child: CircularProgressIndicator(),
-            );
+      body: BlocListener<AuthBloc, AuthState>(
+        listener: (context, state) {
+          if (state is SuccessState) {
+            ScaffoldMessenger.of(
+              context,
+            ).showSnackBar(SnackBar(content: Text("Login in suceffulley")));
+            
           }
-        if(state is SuccessState)
-          {
-            return Center(
-              child: Text("Login Sucessfull"),
-            );
-          }
-
-        if(state is FailureState)
-          {
-            return Center(
-              child: Text(state.msg),
-            );
-          }
-
-        return SizedBox();
-
-      }),
+        },
+        child: Text("data"),
+      ),
 
       bottomSheet: ElevatedButton(
         onPressed: () {
-        context.read<AuthBloc>().add(LoginEvent("1234", "abc@gmail.com"));
+          context.read<AuthBloc>().add(LoginEvent("1234", "abc@gmail.com"));
         },
         child: Text("start Login "),
       ),
